@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energía Solar</title>
+    <link rel="shorcut icon"href="logo.png"type="image/x-icon">
+    <link rel="stylesheet" href="paginafinal.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+</head>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="calculadora.html">Calculadora </a>
+            <a href="proyect.tabla.html">tabla con datos</a>
+            
+        </nav>
+    <Section class="textos-header">
+        <h1>ENERGIA SOLAR</h1>
+        <h2>¿que es y como funciona?</h2>
+    </Section>
+</header>
+    <main>
+        <section class="contenedor-texto2">
+            <h2>¿Que es la energía solar?</h2>
+            <div class="contenedor-texto1">
+            <p>La energía solar es una forma de energía renovable obtenida directamente del sol. Se aprovecha la radiación solar o el calor 
+                para generar electricidad, lo que la convierte en una alternativa limpia y sostenible a las fuentes de energía convencionales 
+                que producen emisiones contaminantes. <br>
+                Ofrece numerosos beneficios, tanto para el medio ambiente como para los usuarios. Destaca su carácter renovable e inagotable, 
+                su contribución a la reducción de la contaminación y las emisiones de gases de efecto invernadero, y su potencial para generar 
+                ahorro económico a largo plazo. Además, la energía solar puede aprovecharse de diversas formas, desde la generación de electricidad
+                hasta la calefacción y el riego, y su uso contribuye a la diversificación del portafolio energético de un país. <p>
+            <img src="image.jpg" alt="energia" width="900" height= "900" ="foto1">
+            </div>
+        </section>
+    <section class="contenedor_acerca_de_la_energia ">
+        <h2 class="titulo">Tipos de energia solar</h2>
+        <div class="contendor-acerca-de-la-energia">
+            <img src="1.jpg" alt="tipos de energia " width="900" height= "900" class="Imageabout">
+            <div class="contenido-miku">
+                <h3><span>1 </span>Energía solar fotovoltaica:</h3>
+                <p>Se obtiene al convertir la luz solar en electricidad, empleando una tecnología basada en el efecto fotovoltaico. Para aprovecharlo se utilizan paneles o placas solares, que están hechos de silicio en su gran mayoría. Este efecto se produce cuando la luz incide sobre las celdas de estos paneles. Los fotones (partículas de luz) interactúan con los átomos del material semiconductor del que están hechas, liberando electrones y produciendo, por tanto, energía. Su aplicación más común  es la producción eléctrica, bien para autoconsumo o a través de huertos solares para la generación a gran escala.</p>
+                <h3><span>2 </span>Energía solar térmica: </h3>
+                <p>Es una forma de aprovechar la energía solar para generar calor. El principio básico de  la térmica es utilizar colectores para capturar la radiación solar y transferir su energía al fluido que circula a través de ellos. Estos colectores solares pueden ser de diferentes tipos, pero los más comunes son los planos y los de tubos de vacío. Este tipo de energía se suele utilizar para la obtención de agua caliente sanitaria; la climatización solar; el aumento de la temperatura en piscinas, la calefacción en invernaderos agrícolas, etc.</p>
+                </div>
+    </section>
+                <center>
+                <br><br><h1> GRAFICOS </h1>
+                <br><p>en esta zona podras ver y encotrar 4 graficas de 4 diferentes paises latinoamericanos  en las que puedes ver y analizar el alcance de la energia solar  </p>
+            </center>
+            </section>
+            <center>
+            <section class="grafica1">
+                <canvas id="miGrafica1"></canvas>
+                <script>
+                    async function cargarCSV() {
+                        const response = await fetch('./11 share-electricity-wind.csv');
+                        const data = await response.text();
+                        
+                        const filas = data.split('\n').slice(1); 
+                        const labels = [];
+                        const valores = [];
+            
+                        filas.forEach(fila => {
+                            const [fecha, valor] = fila.split(',');
+                            labels.push(fecha);
+                            valores.push(parseFloat(valor));
+                        });
+            
+                        return { labels, valores };
+                    }
+            
+                    async function crearGrafica() {
+                        const datos = await cargarCSV();
+            
+                        const ctx = document.getElementById('miGrafica1').getContext('2d');
+                        new Chart(ctx, {
+                            type: 'pie',
+                            data: {
+                                labels: datos.labels,
+                                datasets: [{
+                                    label: 'Valores',
+                                    data: datos.valores,
+                                    backgroundColor: [
+                                        'rgba(255, 99, 132, 0.7)',
+                                        'rgba(54, 162, 235, 0.7)',
+                                        'rgba(255, 206, 86, 0.7)',
+                                        'rgba(75, 192, 192, 0.7)',
+                                        'rgba(153, 102, 255, 0.7)'
+                                    ],
+                                    borderColor: [
+                                        'rgba(255, 99, 132, 1)',
+                                        'rgba(54, 162, 235, 1)',
+                                        'rgba(255, 206, 86, 1)',
+                                        'rgba(75, 192, 192, 1)',
+                                        'rgba(153, 102, 255, 1)'
+                                    ],
+                                    borderWidth: 2
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                plugins: {
+                                    legend: { display: true }
+                                }
+                            }
+                        });
+                    }
+            
+                    crearGrafica();
+                </script>
+            </section>
+            <section class="grafica2 ">
+                <canvas id="miGrafica2"></canvas>
+                <script>
+                    async function cargarCSV() {
+                        const response = await fetch('./08 wind-generation.csv');
+                        const data = await response.text();
+                        
+                        const filas = data.split('\n').slice(1); // Omitir la primera fila (encabezado)
+                        const labels = [];
+                        const valores = [];
+            
+                        filas.forEach(fila => {
+                            const [fecha, valor] = fila.split(',');
+                            labels.push(fecha);
+                            valores.push(parseFloat(valor));
+                        });
+            
+                        return { labels, valores };
+                    }
+            
+                    async function crearGrafica() {
+                        const datos = await cargarCSV();
+            
+                        const ctx = document.getElementById('miGrafica2').getContext('2d');
+                        new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: datos.labels,
+                                datasets: [{
+                                    label: 'Valores Chile energia viento',
+                                    data: datos.valores,
+                                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                                    borderColor: 'rgba(54, 162, 235, 1)',
+                                    borderWidth: 2
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                plugins: {
+                                    legend: { display: true }
+                                },
+                                scales: {
+                                    x: { title: { display: true, text: 'Fecha' } },
+                                    y: { title: { display: true, text: 'Valor' } }
+                                }
+                            }
+                        });
+                    }
+            
+                    crearGrafica();
+                </script>
+            </section>
+            <section class="grafico3">
+                <canvas id="miGrafica3"></canvas>
+                <script>
+                    async function cargarCSV() {
+                        const response = await fetch('./02 modern-renewable-energy-consumption.CSV ');
+                        const data = await response.text();
+                        
+                        const filas = data.split('\n').slice(1); // Omitir la primera fila (encabezado)
+                        const labels = [];
+                        const valores = [];
+            
+                        filas.forEach(fila => {
+                            const [fecha, valor] = fila.split(',');
+                            labels.push(fecha);
+                            valores.push(parseFloat(valor));
+                        });
+            
+                        return { labels, valores };
+                    }
+            
+                    async function crearGrafica() {
+                        const datos = await cargarCSV();
+            
+                        const ctx = document.getElementById('miGrafica3').getContext('2d');
+                        new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: datos.labels,
+                                datasets: [{
+                                    label: 'Valores Aregentina energia renovable',
+                                    data: datos.valores,
+                                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                                    borderColor: 'rgba(75, 192, 192, 1)',
+                                    borderWidth: 2,
+                                    fill: true
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                plugins: {
+                                    legend: { display: true }
+                                },
+                                scales: {
+                                    x: { title: { display: true, text: 'Fecha' } },
+                                    y: { title: { display: true, text: 'Valor' } }
+                                }
+                            }
+                        });
+                    }
+            
+                    crearGrafica();
+                </script>
+            </section>
+            <section class="grafica4">
+                <canvas id="grafico"></canvas>
+                <script>
+                    async function cargarCSV(url) {
+                        const response = await fetch(url);
+                        const data = await response.text();
+                        return new Promise((resolve) => {
+                            Papa.parse(data, {
+                                header: true,
+                                dynamicTyping: true,
+                                complete: (result) => resolve(result.data)
+                            });
+                        });
+                    }
+            
+                    async function crearGrafico() {
+                        const datos = await cargarCSV('./09 cumulative-installed-wind-energy-capacity-gigawatts.csv'); 
+                        const etiquetas = datos.map(row => row.Fecha); 
+                        const valores = datos.map(row => row.Valor); 
+            
+                        const ctx = document.getElementById('grafico').getContext('2d');
+                        new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: etiquetas,
+                                datasets: [{
+                                    label: 'Datos Colombia viento',
+                                    data: valores,
+                                    borderColor: 'blue',
+                                    fill: false
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                scales: {
+                                    x: { display: true },
+                                    y: { display: true }
+                                }
+                            }
+                        });
+                    }
+            
+                    document.addEventListener('DOMContentLoaded', crearGrafico);
+                </script>
+            
+                <script src="graficaLinea.js"></script>  
+            </section>
+        </center>
+    </main>
+    <footer>
+        <div class="contenedo-footer">    
+        <div class="contenedor-foo">
+            <h4>2025 Grupo Los Talentosos. Todos los derechos reservados.</h4>
+            <p> Sebastian Fonseca - Deiver Sanchez - Gilary Ortegon - Sofia Tovar</p>
+        </div>
+    </footer>
+</body>
+</html>
